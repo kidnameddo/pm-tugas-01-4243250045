@@ -16,6 +16,7 @@ Aplikasi Flutter sederhana untuk memenuhi tugas Pemrograman Mobile Modul 1, **Se
 - **Dart 3.14.0** — bahasa pemrograman.
 - **Material Design** — sistem desain antarmuka.
 - **Visual Studio Code** — editor kode.
+- **GitHub Actions** — layanan otomatisasi untuk membangun APK Android.
 
 ## Fitur Aplikasi
 
@@ -79,11 +80,27 @@ Berikut dokumentasi hasil pemeriksaan environment menggunakan perintah `flutter 
 
 ## Screenshot Aplikasi
 
-Berikut dokumentasi tampilan aplikasi Hello UNIMED ketika dijalankan melalui browser Chrome menggunakan Flutter Web.
+Berikut dokumentasi tampilan aplikasi Hello UNIMED ketika dijalankan pada perangkat Android setelah APK berhasil dibangun melalui GitHub Actions.
 
-![Screenshot Aplikasi Hello World](screenshots/hello-world.png)
+![Screenshot Aplikasi Hello World](screenshots/hello-world.jpeg)
 
-**Catatan:** Pengujian melalui Chrome telah berhasil. Android SDK belum ditemukan oleh Flutter, sehingga pengujian melalui emulator atau perangkat Android masih perlu dilakukan.
+## Proses Build APK Android
+
+Karena Android SDK belum tersedia pada komputer pengembangan, proses build APK dilakukan menggunakan GitHub Actions.
+
+Tahapan yang dilakukan:
+
+1. Menambahkan konfigurasi platform Android ke proyek Flutter.
+2. Membuat workflow GitHub Actions untuk membangun APK.
+3. Menjalankan proses build menggunakan runner Ubuntu.
+4. Mengunduh artifact `hello-unimed-apk` setelah proses build berhasil.
+5. Memasang dan menguji APK pada perangkat Android.
+
+Hasil build:
+- **Status:** Berhasil.
+- **Workflow:** Build Android APK.
+- **Artifact:** `hello-unimed-apk`.
+- **File APK:** `app-release.apk`.
 
 ## Hasil Pengujian
 
@@ -93,31 +110,45 @@ Berikut dokumentasi tampilan aplikasi Hello UNIMED ketika dijalankan melalui bro
 | `flutter test` | Berhasil, 2 pengujian lulus |
 | `flutter analyze` | 2 informasi deprecated, tanpa error |
 | `flutter run -d chrome` | Berhasil |
-| `flutter doctor` | Android SDK dan Visual Studio belum tersedia |
+| GitHub Actions APK Build | Berhasil |
+| Instalasi dan pengujian APK Android | Berhasil |
+| `flutter doctor` | Android SDK dan Visual Studio belum tersedia secara lokal |
 
 ## Kendala dan Solusi
 
 ### 1. Perintah Flutter tidak dikenali oleh PowerShell
 
-**Kendala:** Ketika menjalankan perintah `flutter`, PowerShell menampilkan pesan bahwa perintah tersebut tidak dikenali. Hal ini terjadi karena direktori Flutter SDK belum terdaftar pada environment variable `PATH`.
+**Kendala:**
 
-**Solusi:** Saya menjalankan Flutter menggunakan lokasi lengkap `C:\src\flutter\bin\flutter.bat`. Selanjutnya, saya menambahkan direktori `C:\src\flutter\bin` ke PATH pada sesi PowerShell agar perintah `flutter` dapat digunakan secara langsung.
+Ketika menjalankan perintah `flutter`, PowerShell menampilkan pesan bahwa perintah tersebut tidak dikenali. Hal ini terjadi karena direktori Flutter SDK belum terdaftar pada environment variable `PATH`.
+
+**Solusi:**
+
+Saya menjalankan Flutter menggunakan lokasi lengkap `C:\src\flutter\bin\flutter.bat`. Selanjutnya, saya menambahkan direktori `C:\src\flutter\bin` ke PATH pada sesi PowerShell agar perintah Flutter dapat digunakan secara langsung.
 
 ### 2. Android SDK tidak ditemukan
 
-**Kendala:** Hasil pemeriksaan `flutter doctor` menunjukkan bahwa Android SDK belum ditemukan. Akibatnya, Flutter belum dapat menjalankan aplikasi melalui emulator atau perangkat Android.
+**Kendala:**
 
-**Solusi sementara:** Saya menggunakan Chrome sebagai target pengujian dengan perintah `flutter run -d chrome`. Dengan demikian, aplikasi tetap dapat dijalankan dan diuji melalui Flutter Web. Pengaturan Android SDK masih perlu diselesaikan untuk pengujian pada perangkat Android.
+Hasil pemeriksaan `flutter doctor` menunjukkan bahwa Android SDK belum ditemukan. Akibatnya, Flutter belum dapat membangun APK Android secara langsung dari komputer pengembangan.
+
+**Solusi:**
+
+Saya menggunakan GitHub Actions untuk membangun APK secara online. Setelah proses build berhasil, saya mengunduh artifact APK, memindahkannya ke perangkat Android, kemudian memasang dan menguji aplikasi secara langsung.
 
 ### 3. Visual Studio belum terpasang
 
-**Kendala:** Flutter Doctor memberikan peringatan bahwa Visual Studio belum terpasang untuk pengembangan aplikasi Windows desktop.
+**Kendala:**
 
-**Solusi:** Saya menggunakan Chrome sebagai target platform untuk sementara karena kebutuhan pengujian aplikasi saat ini dapat dilakukan melalui Flutter Web. Visual Studio dengan workload Desktop development with C++ diperlukan apabila ingin membangun aplikasi Windows desktop.
+Flutter Doctor memberikan peringatan bahwa Visual Studio belum terpasang untuk pengembangan aplikasi Windows desktop.
+
+**Solusi:**
+
+Saya menggunakan Chrome sebagai target pengujian Flutter Web dan GitHub Actions untuk membangun aplikasi Android. Visual Studio dengan workload Desktop development with C++ diperlukan apabila ingin membangun aplikasi Windows desktop.
 
 ## Pernyataan Penggunaan AI
 
-Saya menggunakan AI sebagai alat bantu dalam memahami instruksi tugas dan membantu proses dokumentasi. Saya juga memeriksa hasil implementasi dan menjalankan pengujian secara langsung. Saya bertanggung jawab untuk memahami serta memastikan hasil akhir sesuai dengan kebutuhan tugas.
+Saya menggunakan AI sebagai alat bantu dalam memahami menyusun dokumentasi proyek. Saya juga menjalankan perintah pengujian dan memeriksa hasil implementasi secara langsung. Saya bertanggung jawab untuk memahami serta memastikan hasil akhir sesuai dengan kebutuhan tugas.
 
 ## Esai: Native, Hybrid, dan Cross-platform
 
